@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GreenGuard Dashboard</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- ================= Sidebar ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-recycle"></i>
+            <h2>GreenGuard</h2>
+
+        </div>
+
+        <nav>
+
+            <ul>
+
+                <li class="active">
+                    <a href="#dashboard">
+                        <i class="fa-solid fa-house"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#bins">
+                        <i class="fa-solid fa-trash"></i>
+                        Smart Bins
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#analytics">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Analytics
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#collection">
+                        <i class="fa-solid fa-truck"></i>
+                        Collection
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#reports">
+                        <i class="fa-solid fa-file-lines"></i>
+                        Reports
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#settings">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </aside>
+
+    <!-- ================= Main Content ================= -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    placeholder="Search bins, reports...">
+
+            </div>
+
+            <div class="header-right">
+
+                <button class="theme-btn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button class="notification">
+                    <i class="fa-solid fa-bell"></i>
+                </button>
+
+                <!-- Notification Dropdown -->
+
+                <div class="notification-dropdown">
+
+                    <h4>Notifications</h4>
+
+                    <div class="notification-item">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Bin-101 is Full</span>
+                    </div>
+
+                    <div class="notification-item">
+                        <i class="fa-solid fa-truck"></i>
+                        <span>Truck dispatched to Sector A</span>
+                    </div>
+
+                    <div class="notification-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Collection Completed</span>
+                    </div>
+
+                </div>
+
+                <div class="profile">
+
+                    <img
+                        src="https://i.pravatar.cc/45"
+                        alt="Profile">
+
+                    <div>
+
+                        <h4>Admin</h4>
+                        <span>Waste Manager</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Dashboard Title -->
+
+        <section
+            id="dashboard"
+            class="dashboard-title">
+
+            <h1>Smart Waste Management Dashboard</h1>
+
+            <p>
+
+                Monitor waste collection, recycling performance and
+                smart bins in real time.
+
+            </p>
+
+        </section>
+
+        <!-- Statistics -->
+
+        <section
+            id="bins"
+            class="stats-container">
+
+            <div class="card">
+
+                <div class="card-icon green">
+
+                    <i class="fa-solid fa-trash-can"></i>
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>184</h3>
+                    <p>Active Bins</p>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon orange">
+
+                    <i class="fa-solid fa-truck"></i>
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>42</h3>
+                    <p>Need Pickup</p>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon blue">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>94%</h3>
+                    <p>Collection Rate</p>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon purple">
+
+                    <i class="fa-solid fa-recycle"></i>
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>412 kg</h3>
+                    <p>Recycled Today</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Charts -->
+
+        <section
+            id="analytics"
+            class="charts-section">
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+
+                    <h2>Weekly Collection Overview</h2>
+
+                    <button>
+
+                        View Report
+
+                    </button>
+
+                </div>
+
+                <canvas id="lineChart"></canvas>
+
+            </div>
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+
+                    <h2>Waste Category Analysis</h2>
+
+                </div>
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+        </section>
+                <!-- ================= Collection Section ================= -->
+
+        <section
+            id="collection"
+            class="bottom-section">
+
+            <!-- Collection Table -->
+
+            <div class="table-card">
+
+                <div class="table-header">
+
+                    <h2>Recent Collection Activity</h2>
+
+                    <button>View All</button>
+
+                </div>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Bin ID</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Last Updated</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>BIN-101</td>
+
+                            <td>City Center</td>
+
+                            <td>
+
+                                <span class="status full">
+
+                                    Full
+
+                                </span>
+
+                            </td>
+
+                            <td class="last-update">
+
+                                10 mins ago
+
+                            </td>
+
+                            <td>
+
+                                <button class="collect-btn">
+
+                                    Collect
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>BIN-102</td>
+
+                            <td>Bus Stand</td>
+
+                            <td>
+
+                                <span class="status medium">
+
+                                    Medium
+
+                                </span>
+
+                            </td>
+
+                            <td class="last-update">
+
+                                25 mins ago
+
+                            </td>
+
+                            <td>
+
+                                <button class="collect-btn">
+
+                                    Collect
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>BIN-103</td>
+
+                            <td>Railway Station</td>
+
+                            <td>
+
+                                <span class="status empty">
+
+                                    Empty
+
+                                </span>
+
+                            </td>
+
+                            <td class="last-update">
+
+                                1 hour ago
+
+                            </td>
+
+                            <td>
+
+                                <button class="collect-btn">
+
+                                    Collect
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>BIN-104</td>
+
+                            <td>Shopping Mall</td>
+
+                            <td>
+
+                                <span class="status full">
+
+                                    Full
+
+                                </span>
+
+                            </td>
+
+                            <td class="last-update">
+
+                                2 hours ago
+
+                            </td>
+
+                            <td>
+
+                                <button class="collect-btn">
+
+                                    Collect
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Alerts -->
+
+            <aside
+                id="reports"
+                class="alert-card">
+
+                <h2>Recent Alerts</h2>
+
+                <div class="alert-item">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    <div>
+
+                        <h4>Overflow Alert</h4>
+
+                        <p>Bin-101 reached maximum capacity.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="alert-item">
+
+                    <i class="fa-solid fa-truck"></i>
+
+                    <div>
+
+                        <h4>Collection Started</h4>
+
+                        <p>Truck dispatched to Sector A.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="alert-item">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <h4>Pickup Completed</h4>
+
+                        <p>Sector C collection finished.</p>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+        <!-- Footer -->
+
+        <footer id="settings">
+
+            <p>
+
+                © 2026 GreenGuard Dashboard |
+                Designed with HTML, CSS & JavaScript
+
+            </p>
+
+        </footer>
+
+        <!-- ================= Report Modal ================= -->
+
+        <div
+            class="modal"
+            id="reportModal">
+
+            <div class="modal-content">
+
+                <span class="close-modal">
+
+                    &times;
+
+                </span>
+
+                <h2>
+
+                    📊 GreenGuard Report
+
+                </h2>
+
+                <div class="report-details">
+
+                    <p>
+
+                        <strong>Active Bins :</strong>
+
+                        <span id="reportBins">184</span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>Need Pickup :</strong>
+
+                        <span id="reportPickup">42</span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>Collection Rate :</strong>
+
+                        <span id="reportRate">94%</span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>Recycled Today :</strong>
+
+                        <span id="reportRecycle">412 kg</span>
+
+                    </p>
+
+                </div>
+
+                <button class="download-report">
+
+                    Download Report
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Chart JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- JavaScript -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
